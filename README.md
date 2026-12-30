@@ -1,5 +1,3 @@
-**Português** | [English](README.en.md)
-
 # Final Fantasy VI em português do Brasil para o FF6 HD-2D
 
 Patch IPS para a ROM americana de *Final Fantasy III* (SNES), feito para rodar no [FF6 HD-2D](https://github.com/saieno/FF6-HD2D) como "Fully supported".
@@ -48,7 +46,7 @@ Nenhum travamento causado pelo patch foi encontrado.
 
 ## Relatar um bug
 
-Use o [formulário de relato](https://github.com/thfagundes/ff6-hd2d-ptbr/issues/new?template=bug_report_pt.md) ([in English](https://github.com/thfagundes/ff6-hd2d-ptbr/issues/new?template=bug_report_en.md)). É preciso ter uma conta no GitHub. Se puder, veja antes se o problema também acontece na ROM americana sem o patch.
+Use o [formulário de relato](https://github.com/thfagundes/ff6-hd2d-ptbr/issues/new?template=bug_report_pt.md). É preciso ter uma conta no GitHub. Se puder, veja antes se o problema também acontece na ROM americana sem o patch.
 
 ## Gerar a ROM pelo código
 

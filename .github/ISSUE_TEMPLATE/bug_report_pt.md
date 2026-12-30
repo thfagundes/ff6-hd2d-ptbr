@@ -1,5 +1,5 @@
 ---
-name: Relatar um bug (português)
+name: Relatar um bug
 about: Relate um problema na tradução ou no patch PT-BR
 title: ""
 ---
