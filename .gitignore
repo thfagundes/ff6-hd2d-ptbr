@@ -1,0 +1,5 @@
+*.sfc
+*.smc
+*.srm
+__pycache__/
+player/

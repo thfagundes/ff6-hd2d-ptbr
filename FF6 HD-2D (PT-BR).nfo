@@ -1,0 +1,298 @@
+﻿==============================================================================
+
+                        FINAL FANTASY VI HD-2D - PT-BR
+             Patch IPS de tradução para a ROM americana (US 1.0)
+
+==============================================================================
+
+  Arquivo ........: FF6 HD-2D (PT-BR).ips
+  Versão .........: 1.1
+  Data ...........: 30/12/2026
+  Jogo ...........: Final Fantasy III (USA) 1.0 - Super Nintendo
+  Feito para .....: FF6 HD-2D 1.0.0a, de saieno / Saieno Studios
+  Idioma .........: Português do Brasil
+  Adaptação ......: thfagundes
+  Tradução .......: Arashi / GTP (original, em PT-PT)
+  Contato ........: x.com/thfagundes
+
+
+------------------------------------------------------------------------------
+ 1. O QUE É
+------------------------------------------------------------------------------
+
+  Este patch transforma a ROM original em inglês em uma versão em português
+  que o FF6 HD-2D reconhece como "Fully supported", ou seja, com todos os
+  recursos visuais liberados.
+
+  Este projeto é uma adaptação para o português do Brasil (PT-BR) da tradução
+  em português de Portugal (PT-PT) feita por Arashi / GTP. Não é uma tradução
+  nova: o crédito do trabalho original é de Arashi / GTP e segue na abertura do
+  jogo.
+
+  Sobre essa base, a adaptação fez duas coisas:
+
+    - Passou os textos do português de Portugal para o do Brasil.
+    - Tornou a ROM compatível com o FF6 HD-2D. A tradução original muda dados
+      que o programa usa para identificar o jogo, e ele recusa a ROM.
+
+  O pacote NÃO contém a ROM nem o FF6 HD-2D. Você precisa ter os dois.
+
+
+------------------------------------------------------------------------------
+ 2. RESUMO RÁPIDO
+------------------------------------------------------------------------------
+
+  1) Separe a ROM Final Fantasy III (USA) 1.0, sem cabeçalho.
+  2) Faça uma cópia dela.
+  3) Aplique o IPS na cópia.
+  4) Confira se o arquivo ficou com 4.194.304 bytes.
+  5) Abra essa ROM no FF6 HD-2D.
+
+
+------------------------------------------------------------------------------
+ 3. DO QUE VOCÊ PRECISA
+------------------------------------------------------------------------------
+
+  - A ROM certa (veja o item 4).
+
+  - Um aplicador de IPS, por exemplo:
+      Floating IPS (Flips)
+      Lunar IPS
+
+  - O FF6 HD-2D, que é gratuito:
+      https://github.com/saieno/FF6-HD2D/releases
+
+    Requisitos do programa, segundo o autor: Windows 10/11 ou Linux de 64
+    bits (x86-64) e placa de vídeo com suporte a OpenGL 4.5.
+
+
+------------------------------------------------------------------------------
+ 4. CONFIRA A ROM ANTES DE APLICAR
+------------------------------------------------------------------------------
+
+  O formato IPS não verifica a ROM de origem. Se a ROM for a errada, o
+  aplicador termina sem erro e gera um jogo com defeito. Confira antes:
+
+    Nome .....: Final Fantasy III (USA) 1.0, sem cabeçalho
+    Tamanho ..: 3.145.728 bytes
+    CRC32 ....: A27F1C7A
+    MD5 ......: e986575b98300f721ce27c180264d890
+    SHA-1 ....: 4f37e4274ac3b2ea1bedb08aa149d8fc5bb676e7
+
+  Para ver o SHA-1 no Windows, abra o PowerShell e digite, trocando o caminho:
+
+    Get-FileHash "C:\caminho\da\rom.sfc" -Algorithm SHA1
+
+  NÃO aplique em:
+
+    - ROM com 3.146.240 bytes. Ela tem um cabeçalho de 512 bytes; remova-o
+      com uma ferramenta própria e confira os códigos acima de novo.
+    - Versão americana 1.1.
+    - Versão japonesa (Final Fantasy VI).
+    - ROM já traduzida ou com qualquer outro patch.
+
+
+------------------------------------------------------------------------------
+ 5. COMO APLICAR
+------------------------------------------------------------------------------
+
+  Antes de tudo, faça uma cópia da ROM e guarde a original. Alguns
+  aplicadores gravam por cima do arquivo escolhido.
+
+  >> Com o Floating IPS (Flips)
+
+     1) Abra o programa e clique em "Apply Patch".
+     2) Escolha o arquivo  FF6 HD-2D (PT-BR).ips
+     3) Escolha a ROM americana.
+     4) Dê um nome ao novo arquivo, com a extensão .sfc, e salve.
+
+  >> Com o Lunar IPS
+
+     1) Abra o programa e clique em "Apply IPS Patch".
+     2) Escolha o arquivo  FF6 HD-2D (PT-BR).ips
+     3) Escolha a CÓPIA da ROM. Ela será alterada diretamente.
+        Se ela não aparecer na lista, mude o filtro para todos os arquivos.
+
+  >> No Linux, pelo terminal, com o Flips
+
+     flips --apply "FF6 HD-2D (PT-BR).ips" original.sfc traduzida.sfc
+
+
+------------------------------------------------------------------------------
+ 6. CONFIRA O RESULTADO
+------------------------------------------------------------------------------
+
+  A ROM pronta deve ter exatamente estes dados:
+
+    Tamanho ..: 4.194.304 bytes
+    CRC32 ....: A27F1C7A
+    MD5 ......: 5455b8a7850565f3a8e30c0db97c82f2
+    SHA-1 ....: 4e40b2a33f799b9385a74c74e5118a7c69ccd020
+
+  ATENÇÃO: o CRC32 é igual ao da ROM original, e isso é proposital. O FF6
+  HD-2D usa esse código para reconhecer o jogo. Para saber se o patch foi
+  aplicado, confira o tamanho, o MD5 ou o SHA-1, nunca o CRC32.
+
+
+------------------------------------------------------------------------------
+ 7. COMO JOGAR
+------------------------------------------------------------------------------
+
+  1) Extraia o FF6 HD-2D em uma pasta. No Windows, mantenha o SDL3.dll ao
+     lado do ff6hd.exe.
+  2) Abra o ff6hd.exe e escolha a ROM traduzida, ou arraste-a para a janela.
+  3) Na tela "ROM check" deve aparecer:
+       Final Fantasy III (USA) v1.0
+       Fully supported
+  4) Escolha "Play". Na primeira vez, a preparação dos gráficos pode levar
+     alguns minutos.
+
+  Teclas padrão:
+
+    Setas ....... mover              F1 ....... HD-2D / imagem original
+    X ........... confirmar          F5 / F9 .. save / load rápido
+    Z ........... cancelar           F11 ...... tela cheia
+    S ........... menu do jogo       F12 ...... captura de tela
+    Esc / F10 ... opções do programa
+
+  As opções do próprio programa continuam em inglês. Só o jogo é traduzido.
+
+
+------------------------------------------------------------------------------
+ 8. CUIDADO COM OS SAVES
+------------------------------------------------------------------------------
+
+  Para o programa, a ROM traduzida e a americana 1.0 são o mesmo jogo, então
+  as duas usam os mesmos saves. Se você já joga a versão em inglês, faça antes
+  uma cópia desta pasta:
+
+    Windows ..: %APPDATA%\ff6-hd2d\
+    Linux ....: ~/.local/share/ff6-hd2d/
+
+  Não carregue em uma versão um save rápido (F5/F9) criado na outra.
+
+
+------------------------------------------------------------------------------
+ 9. O QUE FOI AJUSTADO NA TRADUÇÃO
+------------------------------------------------------------------------------
+
+  Compatibilidade com o FF6 HD-2D:
+    - Nome interno da ROM restaurado.
+    - CRC32 ajustado para o da US 1.0.
+    - Fonte original guardada em área livre, para uso do programa.
+
+  Defeitos corrigidos:
+    - Blocos trocados em 9 mapas.
+    - 2 pontos alterados por engano na área de eventos e 1 na tabela do
+      mapa-múndi.
+    - Nome do lugar "ontinente Voador", agora "Continente Voador".
+    - Moldura pontilhada por cima dos textos das lojas.
+    - Texto solto ("te") na confirmação do save.
+    - Sinal de "x" trocado por uma letra nos detalhes dos espers.
+
+  Revisão para o português do Brasil:
+    - Diálogos, nomes de lugares, falas de batalha, menus, itens, magias,
+      golpes e descrições.
+    - Letras acentuadas que faltavam nas fontes.
+    - Falas de batalha que ainda estavam em inglês, agora traduzidas.
+    - Nomes que saíam cortados na faixa de batalha: as magias Reflet e Anular
+      e os espers Catoblep, Valigarm, Alexandr e Unicórn. (abreviados pelo
+      limite de letras do jogo).
+
+  Mantidos de propósito: o "vós" do Cyan e do Rei de Doma, o "tu" da ópera e
+  os nomes dos personagens escolhidos pela tradução original.
+
+
+------------------------------------------------------------------------------
+ 10. O QUE FOI TESTADO
+------------------------------------------------------------------------------
+
+  Testado no Windows 11, com o FF6 HD-2D 1.0.0a:
+
+    - Do título à primeira batalha em Narshe.
+    - 60 mapas e 60 diálogos sorteados.
+    - 15 batalhas sorteadas, com inimigos enfraquecidos para o teste.
+    - Lojas, menus, gravação e carregamento de save.
+    - Trechos da ópera, do colapso do mundo e do final.
+
+  Depois da revisão dos textos, foram repetidos por amostragem: diálogos,
+  loja, menus de itens e magias e batalhas.
+
+  Nenhum travamento foi encontrado nesses testes.
+
+  Ainda NÃO testado:
+
+    - Uma partida completa, do começo ao fim.
+    - Todos os textos revisados, um a um, na tela.
+    - Som e sincronia da música.
+    - Linux, emuladores comuns e console.
+    - Outras versões do FF6 HD-2D.
+
+
+------------------------------------------------------------------------------
+ 11. PROBLEMAS COMUNS
+------------------------------------------------------------------------------
+
+  O jogo continua em inglês
+    O patch não foi aplicado ou você abriu a ROM original. O arquivo certo
+    tem 4.194.304 bytes.
+
+  O programa recusa a ROM ou mostra "Partial"
+    Confira o SHA-1 do item 6. Se for diferente, comece de novo com uma cópia
+    limpa da ROM do item 4.
+
+  Gráficos embaralhados, tela preta ou travamento
+    A causa mais provável é a ROM de origem errada ou com cabeçalho. Confira
+    os itens 4 e 6.
+
+  O programa não abre
+    Atualize o driver de vídeo e verifique se a placa suporta OpenGL 4.5.
+
+  Quer relatar um defeito?
+    Teste primeiro com a ROM americana sem patch. Se o defeito só aparecer na
+    versão traduzida, avise quem distribuiu este patch, não o autor do FF6
+    HD-2D. Se relatar a ele, diga que a ROM é modificada: o programa vai
+    mostrá-la como original.
+
+
+------------------------------------------------------------------------------
+ 12. CRÉDITOS
+------------------------------------------------------------------------------
+
+  Tradução em PT-PT ...: Arashi / GTP (crédito mantido na abertura do jogo)
+  Adaptação ao PT-BR e
+  ao HD-2D ............: thfagundes (x.com/thfagundes)
+  FF6 HD-2D ...........: saieno / Saieno Studios
+                         https://github.com/saieno/FF6-HD2D
+  Disassembly do FF6 ..: everything8215
+                         https://github.com/everything8215/ff6
+  Jogo original .......: Square (hoje Square Enix)
+
+
+------------------------------------------------------------------------------
+ 13. AVISO LEGAL
+------------------------------------------------------------------------------
+
+  Projeto de fã, gratuito e não oficial, sem vínculo com a Square Enix, a
+  Nintendo ou a Saieno Studios. Final Fantasy e seus personagens pertencem à
+  Square Enix.
+
+  Distribua somente o patch e este arquivo. Não distribua a ROM, original ou
+  modificada, e não venda este material.
+
+  Use por sua conta e risco e guarde sempre uma cópia da ROM e dos saves.
+
+
+------------------------------------------------------------------------------
+ 14. DADOS DO PATCH
+------------------------------------------------------------------------------
+
+    Arquivo ..: FF6 HD-2D (PT-BR).ips
+    Tamanho ..: 237.791 bytes
+    CRC32 ....: 93B52E16
+    MD5 ......: 42de01b97edef7c90cd52d366e3a7102
+    SHA-1 ....: f5024191f003567627df32dbe2675e7c3aa385e7
+
+==============================================================================
+                                 Bom jogo!
+==============================================================================

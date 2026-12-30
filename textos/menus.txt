@@ -1,0 +1,147 @@
+# Small-font tables. [fixed table] or [text region]; old=>new
+[status]
+Invisivel=>Invisível
+Reflectir=>Refletir
+Zombie=>Zumbi
+[menus]
+Needed=>Custo
+Bónus de nv=>Bônus de nv
+Cria___=>Crie___
+Constrói___grupos!=>___Forme___grupos!
+Não está ninguém aí!=>Não há ninguém aí!
+Insere_um_nome=>Insira_um_nome
+Tens:=>Tem:
+Escolhe_o_lutador=>Escolha_o_lutador
+Benvindo!_Que_quer?=>Olá!_O_que_deseja?
+Comprar_quê?=>O_que_leva?
+Vender_quê?=>O_que_vende?
+Um_chega!=>Só_um!
+[monstros]
+Protector=>Protetor
+Megalómano=>Megalômano
+Camionista=>Motorista
+Demónio=>Demônio
+Mecanico=>Mecânico
+Plutónica=>Plutônica
+FatoMacaco=>Macacão
+Zombie=>Zumbi
+Drag.Zomb.=>Drag.Zumbi
+Sonambulo=>Sonâmbulo
+Insecto=>Inseto
+Comboio=>Trem
+Numero 024=>Número 024
+Numero 128=>Número 128
+Rapariga=>Garota
+Grua=>Guindaste
+Juíz=>Juiz
+JuízUltima=>JuizUltima
+[golpes]
+Vénus=>Vênus
+Critíco=>Crítico
+Divída=>Dívida
+BoomSónico=>BoomSônico
+Zombite=>Zumbite
+Pontapé=>Chute
+Vôo=>Voo
+Pára-Sol=>Para-Sol
+Liquído=>Líquido
+Paralizar=>Paralisar
+Mezmerizar=>Hipnotizar
+Abanão=>Sacudida
+Pau Zombie=>Pau Zumbi
+Uppercut=>Gancho
+Gouge=>Arrancar
+Frenesim=>Frenesi
+Zombie=>Zumbi
+Ancora=>Âncora
+Murro=>Soco
+[raros]
+LP de opera=>LP de ópera
+[raros desc]
+meter numa caixa=>pôr em um baú
+[espers desc]
+não-elemental=>não elemental
+Ataque de Agua=>Ataque de Água
+O gupo inteiro salto=>O grupo todo salta
+Transforma num item=>Transforma em item
+Reflecte=>Reflete
+invisivel=>invisível
+[itens]
+P. de Fénix=>P. de Fênix
+Vénus=>Vênus
+Ténis=>Tênis
+QuebraLamina=>QuebraLâmina
+LaminaRunica=>LâminaRúnica
+Lam.Cristal=>Lâm.Cristal
+E. dos Gelos=>E. do Gelo
+Relampago=>Relâmpago
+Moca de Aço=>Clava de Aço
+Moca de Osso=>Clava Óssea
+Fato Ninja=>Traje Ninja
+Fato Negro=>Traje Negro
+Fato-Gato=>Roupa Gato
+Fato-Chocobo=>R. Chocobo
+Fato-Mowgli=>R. Mowgli
+Fato-Esquilo=>R. Esquilo
+FatoBehemote=>R. Behemote
+Amor á Força=>Amor à Força
+Ancora Aérea=>Âncora Aérea
+Oculos=>Óculos
+A. da Furia=>A. da Fúria
+Agua Benta=>Água Benta
+Injecção=>Injeção
+Saco-Cama=>Saco Dormir
+[magias desc]
+dum inimigo=>do inimigo
+fisíca=>física
+Pára o=>Para o
+Transforma num Kappa=>Transforma em Kappa
+Reflecte=>Reflete
+invisivel=>invisível
+num turno=>por turno
+[espers]
+Fénix=>Fênix
+[ataques]
+D.da Fénix=>D.da Fênix
+Reflect???=>Reflet???
+BoomSónico=>BoomSônico
+Ciclónico=>Ciclônico
+IraAtómica=>IraAtômica
+ChuvaAcida=>ChuvaÁcida
+Piramide=>Pirâmide
+X-Piramide=>X-Pirâmide
+Missíl=>Míssil
+Lamina=>Lâmina
+FuriaTigre=>FúriaTigre
+Afuguentar=>Afugentar
+[ataques esper]
+Raio-Juíz=>Raio-Juiz
+Acarinhar=>Carinho
+[dancas]
+Nocturno=>Noturno
+[mensagens]
+Controlo=>Controle
+Atrdoado!!=>Atordoado!
+Agua=>Água
+Perdeste…=>Perdeu…
+partiu-se!=>quebrou!
+multiplos=>múltiplos
+teus_aliados até_á=>seus_aliados até_a
+eternamete=>para sempre
+Zombie=>Zumbi
+[itens desc]
+quande=>quando
+Zombie=>Zumbi
+Reflectir=>Refletir
+invisivel=>invisível
+fisíco=>físico
+formaçoes=>formações
+Fato_de=>Roupa_de
+Arrefece_corpo=>Esfria_o_corpo
+Permite_saltar=>Permite_pular
+Salta_sem=>Pula_sem
+Condena_á=>Condena_à
+Activa=>Ativa
+Agua=>Água
+multiplo=>múltiplo
+Mete_o_Nv=>Baixa_Nv
