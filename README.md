@@ -1,6 +1,12 @@
+**Português** | [English](README.en.md)
+
 # Final Fantasy VI em português do Brasil para o FF6 HD-2D
 
 Patch IPS para a ROM americana de *Final Fantasy III* (SNES), feito para rodar no [FF6 HD-2D](https://github.com/saieno/FF6-HD2D) como "Fully supported".
+
+[![Assista ao vídeo de demonstração no X](imagens/capa-video.jpg)](https://x.com/thfagundes/status/2138315626368168227)
+
+[Assista ao vídeo de demonstração no X](https://x.com/thfagundes/status/2138315626368168227) (1 minuto, com som)
 
 ## Sobre a tradução
 
@@ -32,7 +38,17 @@ O CRC32 continua igual ao da ROM original (`A27F1C7A`) de propósito: é por ele
 
 ## O que foi testado
 
-Por amostragem, no Windows 11 com o FF6 HD-2D 1.0.0a: mapas, diálogos, batalhas, lojas, menus, saves, som e trechos da ópera, do colapso do mundo e do final. Não foi feita uma partida completa.
+No Windows 11, com o FF6 HD-2D 1.0.0a:
+
+- **Jogo completo**, jogado por thfagundes, sem travamentos até o momento.
+- **Teste automático acelerado**, com cada trecho isolado e inimigos de 1 de HP: os 3.084 diálogos, 572 das 576 formações de batalha e 1.548 de 1.697 trechos de eventos e mapas foram concluídos. Os outros 153 passaram do limite de tempo: 152 pararam também na ROM americana, e o restante terminou ao ser repetido com mais tempo.
+- **Por amostragem:** lojas, menus, saves, som e trechos da ópera, do colapso do mundo e do final.
+
+Nenhum travamento causado pelo patch foi encontrado.
+
+## Relatar um bug
+
+Use o [formulário de relato](https://github.com/thfagundes/ff6-hd2d-ptbr/issues/new?template=bug_report_pt.md) ([in English](https://github.com/thfagundes/ff6-hd2d-ptbr/issues/new?template=bug_report_en.md)). É preciso ter uma conta no GitHub. Se puder, veja antes se o problema também acontece na ROM americana sem o patch.
 
 ## Gerar a ROM pelo código
 
@@ -46,6 +62,10 @@ python adaptar_rom.py "traduzida.smc" "original.sfc" "japonesa.sfc" "saida.sfc"
 - `revisao_texto.py`: grava as fontes e os textos revisados.
 - `restaurar_jp.py`: traz da ROM japonesa os gráficos censurados na americana.
 - `textos/`: os textos, em arquivos editáveis.
+
+## Apoie
+
+O patch é gratuito. Se quiser apoiar o trabalho de adaptação, a contribuição é opcional: [buymeacoffee.com/thfagundes](https://buymeacoffee.com/thfagundes).
 
 ## Créditos
 

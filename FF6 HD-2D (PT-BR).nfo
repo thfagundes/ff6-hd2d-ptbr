@@ -14,6 +14,10 @@
   Adaptação ......: thfagundes
   Tradução .......: Arashi / GTP (original, em PT-PT)
   Contato ........: x.com/thfagundes
+  Vídeo ..........: https://x.com/thfagundes/status/2138315626368168227
+  Apoio ..........: https://buymeacoffee.com/thfagundes
+
+  >> English version: see the second half of this file.
 
 
 ------------------------------------------------------------------------------
@@ -231,6 +235,7 @@
 
   Testado no Windows 11, com o FF6 HD-2D 1.0.0a:
 
+    - Jogo completo, jogado por thfagundes, sem travamentos até o momento.
     - Do título à primeira batalha em Narshe.
     - 60 mapas e 60 diálogos sorteados.
     - 15 batalhas sorteadas, com inimigos enfraquecidos para o teste.
@@ -245,15 +250,17 @@
   as placas das cidades, a abertura, falas com os nomes novos, as magias
   iniciais da Terra e as invocações de Siren e Lakshmi em batalha.
 
-  Nenhum travamento foi encontrado nesses testes.
+  Teste automático acelerado (cada trecho isolado, fora da ordem da
+  história, com inimigos de 1 de HP):
 
-  Ainda NÃO testado:
+    - Diálogos: os 3.084 concluídos.
+    - Batalhas: 572 das 576 formações concluídas.
+    - Eventos e mapas: 1.548 de 1.697 trechos concluídos.
+    - Os outros 153 trechos passaram do limite de tempo. Desses, 152 pararam
+      também na ROM americana. O restante, a descida pela Fossa da Serpente,
+      terminou nas três repetições feitas com mais tempo.
 
-    - Uma partida completa, do começo ao fim.
-    - Todos os textos revisados, um a um, na tela.
-    - Sincronia da música na cena completa da ópera.
-    - Linux, emuladores comuns e console.
-    - Outras versões do FF6 HD-2D.
+  Nenhum travamento causado pelo patch foi encontrado nesses testes.
 
 
 ------------------------------------------------------------------------------
@@ -277,8 +284,11 @@
 
   Quer relatar um defeito?
     Teste primeiro com a ROM americana sem patch. Se o defeito só aparecer na
-    versão traduzida, avise quem distribuiu este patch, não o autor do FF6
-    HD-2D. Se relatar a ele, diga que a ROM é modificada: o programa vai
+    versão traduzida, use o formulário (exige conta no GitHub):
+    https://github.com/thfagundes/ff6-hd2d-ptbr/issues/new?template=bug_report_pt.md
+
+    Se ele também aparecer sem o patch, relate ao autor do FF6 HD-2D. Se você
+    estava usando a ROM traduzida, diga que ela é modificada: o programa vai
     mostrá-la como original.
 
 
@@ -322,4 +332,342 @@
 
 ==============================================================================
                                  Bom jogo!
+==============================================================================
+
+
+==============================================================================
+                               ENGLISH VERSION
+==============================================================================
+
+                        FINAL FANTASY VI HD-2D - PT-BR
+          Brazilian Portuguese IPS patch for the US ROM (US 1.0)
+
+==============================================================================
+
+  File ...........: FF6 HD-2D (PT-BR).ips
+  Version ........: 1.0
+  Date ...........: December 30, 2026
+  Game ...........: Final Fantasy III (USA) 1.0 - Super Nintendo
+  Made for .......: FF6 HD-2D 1.0.0a, by saieno / Saieno Studios
+  Game language ..: Brazilian Portuguese
+  Adaptation .....: thfagundes
+  Translation ....: Arashi / GTP (original, in PT-PT)
+  Contact ........: x.com/thfagundes
+  Video ..........: https://x.com/thfagundes/status/2138315626368168227
+  Support ........: https://buymeacoffee.com/thfagundes
+
+
+------------------------------------------------------------------------------
+ 1. WHAT IT IS
+------------------------------------------------------------------------------
+
+  This patch turns the original English ROM into a Portuguese version that
+  FF6 HD-2D recognizes as "Fully supported", with every visual feature
+  available.
+
+  This project is a Brazilian Portuguese (PT-BR) adaptation of the European
+  Portuguese (PT-PT) translation by Arashi / GTP. It is not a new translation:
+  credit for the original work belongs to Arashi / GTP.
+
+  Building on it, the adaptation did four things:
+
+    - Moved the text from European to Brazilian Portuguese.
+    - Made the ROM compatible with FF6 HD-2D. The original translation changes
+      data the player uses to identify the game, so it rejects that ROM.
+    - Reversed the US censorship, using the Japanese graphics.
+    - Gave the characters their US names.
+
+  The package does NOT contain the ROM or FF6 HD-2D. You need to have both.
+
+
+------------------------------------------------------------------------------
+ 2. QUICK SUMMARY
+------------------------------------------------------------------------------
+
+  1) Get your Final Fantasy III (USA) 1.0 ROM, without a header.
+  2) Make a copy of it.
+  3) Apply the IPS to the copy.
+  4) Check that the file is now 4,194,304 bytes.
+  5) Open that ROM in FF6 HD-2D.
+
+
+------------------------------------------------------------------------------
+ 3. WHAT YOU NEED
+------------------------------------------------------------------------------
+
+  - The right ROM (see section 4).
+
+  - An IPS patcher, for example:
+      Floating IPS (Flips)
+      Lunar IPS
+
+  - FF6 HD-2D, which is free:
+      https://github.com/saieno/FF6-HD2D/releases
+
+    Player requirements, according to its author: 64-bit (x86-64) Windows
+    10/11 or Linux and a graphics card that supports OpenGL 4.5.
+
+
+------------------------------------------------------------------------------
+ 4. CHECK THE ROM BEFORE PATCHING
+------------------------------------------------------------------------------
+
+  The IPS format does not verify the source ROM. With the wrong ROM, the
+  patcher finishes without an error and produces a broken game. Check first:
+
+    Name .....: Final Fantasy III (USA) 1.0, without a header
+    Size .....: 3,145,728 bytes
+    CRC32 ....: A27F1C7A
+    MD5 ......: e986575b98300f721ce27c180264d890
+    SHA-1 ....: 4f37e4274ac3b2ea1bedb08aa149d8fc5bb676e7
+
+  To see the SHA-1 on Windows, open PowerShell and type, with your own path:
+
+    Get-FileHash "C:\path\to\rom.sfc" -Algorithm SHA1
+
+  Do NOT apply it to:
+
+    - A 3,146,240-byte ROM. It has a 512-byte header; remove it with a
+      suitable tool and check the codes above again.
+    - The US 1.1 version.
+    - The Japanese version (Final Fantasy VI).
+    - A ROM that is already translated or has any other patch.
+
+
+------------------------------------------------------------------------------
+ 5. HOW TO APPLY
+------------------------------------------------------------------------------
+
+  Before anything else, copy the ROM and keep the original. Some patchers
+  overwrite the file you choose.
+
+  >> With Floating IPS (Flips)
+
+     1) Open the program and click "Apply Patch".
+     2) Choose the file  FF6 HD-2D (PT-BR).ips
+     3) Choose the US ROM.
+     4) Name the new file, with the .sfc extension, and save it.
+
+  >> With Lunar IPS
+
+     1) Open the program and click "Apply IPS Patch".
+     2) Choose the file  FF6 HD-2D (PT-BR).ips
+     3) Choose the COPY of the ROM. It will be changed directly.
+        If it is not listed, set the filter to all files.
+
+  >> On Linux, in a terminal, with Flips
+
+     flips --apply "FF6 HD-2D (PT-BR).ips" original.sfc translated.sfc
+
+
+------------------------------------------------------------------------------
+ 6. CHECK THE RESULT
+------------------------------------------------------------------------------
+
+  The finished ROM must match these values exactly:
+
+    Size .....: 4,194,304 bytes
+    CRC32 ....: A27F1C7A
+    MD5 ......: a36452e30bc5312c83340c0be14dd1c1
+    SHA-1 ....: 3ac211f5fbfba364b7a14f5b3568c10bfefc0833
+
+  NOTE: the CRC32 is the same as the original ROM's, on purpose. FF6 HD-2D
+  uses that code to recognize the game. To know whether the patch was applied,
+  check the size, the MD5 or the SHA-1, never the CRC32.
+
+
+------------------------------------------------------------------------------
+ 7. HOW TO PLAY
+------------------------------------------------------------------------------
+
+  1) Extract FF6 HD-2D to a folder. On Windows, keep SDL3.dll next to
+     ff6hd.exe.
+  2) Open ff6hd.exe and choose the translated ROM, or drag it to the window.
+  3) The "ROM check" screen should show:
+       Final Fantasy III (USA) v1.0
+       Fully supported
+  4) Choose "Play". The first time, preparing the graphics may take a few
+     minutes.
+
+  Default keys:
+
+    Arrows ...... move               F1 ....... HD-2D / original picture
+    X ........... confirm            F5 / F9 .. quick save / load
+    Z ........... cancel             F11 ...... full screen
+    S ........... game menu          F12 ...... screenshot
+    Esc / F10 ... player options
+
+  The player's own options stay in English. Only the game is translated.
+
+
+------------------------------------------------------------------------------
+ 8. BE CAREFUL WITH SAVES
+------------------------------------------------------------------------------
+
+  To the player, the translated ROM and the US 1.0 ROM are the same game, so
+  both use the same saves. If you already play the English version, first make
+  a copy of this folder:
+
+    Windows ..: %APPDATA%\ff6-hd2d\
+    Linux ....: ~/.local/share/ff6-hd2d/
+
+  Do not load a quick save (F5/F9) made with one version in the other.
+
+
+------------------------------------------------------------------------------
+ 9. WHAT WAS ADJUSTED IN THE TRANSLATION
+------------------------------------------------------------------------------
+
+  Compatibility with FF6 HD-2D:
+    - Internal ROM name restored.
+    - CRC32 adjusted to match US 1.0.
+    - Original font kept in a free area, for the player to use.
+
+  Defects fixed:
+    - Swapped blocks in 9 maps.
+    - 2 spots changed by mistake in the event area and 1 in the world map
+      table.
+    - Place name "ontinente Voador", now "Continente Voador" (Floating
+      Continent).
+    - Dotted frame drawn over the shop text.
+    - Stray text ("te") in the save confirmation.
+    - "x" sign replaced by a letter in the esper details.
+    - 18 lines whose last word fell alone onto another page.
+
+  Revision to Brazilian Portuguese:
+    - Dialogue, place names, battle lines, menus, items, spells, attacks and
+      descriptions.
+    - Accented letters that were missing from the fonts.
+    - Battle lines that were still in English, now translated.
+    - Names that were cut off in the battle banner: the spells Reflet and
+      Anular and the espers Catoblep, Valigarm, Alexandr and Unicórn.
+      (shortened because of the game's letter limit).
+
+  The screen with the translation's credit and website, which does not exist
+  in the original game, was removed from the first dialogue. The credit is in
+  this file.
+
+  US version names:
+    - Terra, Locke, Sabin, Strago, Kefka, Gestahl, Banon, Maduin and Vicks.
+      The other playable characters already had the same name.
+    - In dialogue, "Terra" meaning the planet became "mundo" (world), to avoid
+      confusion with the character.
+
+  US censorship reversed, using the graphics from the Japanese version:
+    - Six enemy and esper sprites: Misty (pipe smoke, also in the color
+      variations), the mounted amazon, the woman in the painting, the goddess
+      of the final battle, Siren and Lakshmi.
+    - Three final battle backgrounds.
+    - Bar signs: "PUB" instead of "CAFE", except in Nikeah, where HD-2D only
+      shows the sign if it uses the US drawing.
+    - Dialogue: "bar" instead of "café" and the racy book Cyan finds.
+    The Sacro (Holy) spell and the Jihad esper were already uncensored in the
+    translation. The logo is still the one from the US version.
+
+  Kept on purpose: the archaic "vós" used by Cyan and the King of Doma, the
+  "tu" in the opera and the names of the moogles and minor characters.
+
+
+------------------------------------------------------------------------------
+ 10. WHAT WAS TESTED
+------------------------------------------------------------------------------
+
+  Tested on Windows 11, with FF6 HD-2D 1.0.0a:
+
+    - Full game, played by thfagundes, with no crashes so far.
+    - From the title to the first battle in Narshe.
+    - 60 maps and 60 dialogues picked at random.
+    - 15 battles picked at random, with enemies weakened for the test.
+    - Shops, menus, saving and loading.
+    - Parts of the opera, the end of the world and the ending.
+    - Sound, working normally.
+
+  After the text revision, these were repeated by sampling: dialogue, a shop,
+  the item and magic menus and battles.
+
+  Also seen in HD-2D: the six sprites and the three restored backgrounds, the
+  town signs, the opening, lines with the new names, Terra's starting spells
+  and the Siren and Lakshmi summons in battle.
+
+  Accelerated automated test (each segment in isolation, out of story order,
+  with enemies at 1 HP):
+
+    - Dialogue: all 3,084 completed.
+    - Battles: 572 of 576 formations completed.
+    - Events and maps: 1,548 of 1,697 segments completed.
+    - The other 153 segments hit the time limit. Of these, 152 also stopped
+      on the US ROM. The remaining one, the ride down the Serpent Trench,
+      finished in all three repeats run with more time.
+
+  No crash caused by the patch was found in these tests.
+
+
+------------------------------------------------------------------------------
+ 11. COMMON PROBLEMS
+------------------------------------------------------------------------------
+
+  The game is still in English
+    The patch was not applied or you opened the original ROM. The right file
+    is 4,194,304 bytes.
+
+  The player rejects the ROM or shows "Partial"
+    Check the SHA-1 in section 6. If it differs, start again with a clean copy
+    of the ROM from section 4.
+
+  Scrambled graphics, black screen or crash
+    The most likely cause is the wrong source ROM or one with a header. Check
+    sections 4 and 6.
+
+  The player does not open
+    Update the graphics driver and check that the card supports OpenGL 4.5.
+
+  Want to report a bug?
+    Try the unpatched US ROM first. If the bug only appears in the translated
+    version, use the form (requires a GitHub account):
+    https://github.com/thfagundes/ff6-hd2d-ptbr/issues/new?template=bug_report_en.md
+
+    If it also appears without the patch, report it to the author of FF6
+    HD-2D. If you were using the translated ROM, say that it is modified: the
+    player will show it as original.
+
+
+------------------------------------------------------------------------------
+ 12. CREDITS
+------------------------------------------------------------------------------
+
+  PT-PT translation ...: Arashi / GTP
+  Adaptation to PT-BR
+  and to HD-2D ........: thfagundes (x.com/thfagundes)
+  FF6 HD-2D ...........: saieno / Saieno Studios
+                         https://github.com/saieno/FF6-HD2D
+  FF6 disassembly .....: everything8215
+                         https://github.com/everything8215/ff6
+  Original game .......: Square (now Square Enix)
+
+
+------------------------------------------------------------------------------
+ 13. LEGAL NOTICE
+------------------------------------------------------------------------------
+
+  Free, unofficial fan project, not affiliated with Square Enix, Nintendo or
+  Saieno Studios. Final Fantasy and its characters belong to Square Enix.
+
+  Distribute only the patch and this file. Do not distribute the ROM, original
+  or modified, and do not sell this material.
+
+  Use at your own risk and always keep a copy of the ROM and the saves.
+
+
+------------------------------------------------------------------------------
+ 14. PATCH DATA
+------------------------------------------------------------------------------
+
+    File .....: FF6 HD-2D (PT-BR).ips
+    Size .....: 258,264 bytes
+    CRC32 ....: 82F2C943
+    MD5 ......: 0f7d3d473b1e34f4a9026b0777c987dc
+    SHA-1 ....: 30e0e71381f1c103647b093854b0e436627fb02c
+
+==============================================================================
+                               Enjoy the game!
 ==============================================================================
