@@ -1,8 +1,8 @@
 """Adapts the PT-BR Final Fantasy III ROM so FF6 HD-2D treats it like US 1.0.
 
-usage: python adaptar_rom.py <pt-br.smc> <us10.sfc> <output.sfc>
+usage: python adaptar_rom.py <pt-br.smc> <us10.sfc> <jp10.sfc> <output.sfc>
 
-The two inputs are only read. Steps:
+The three inputs are only read. Steps:
  1. drop the 512-byte copier header;
  2. restore the internal name the player requires ("FINAL FANTASY 3");
  3. undo the translation's stray byte replacements in non-text data;
@@ -11,6 +11,7 @@ The two inputs are only read. Steps:
  3d. unterminated "Não" on the save confirmation screen;
  3e. multiplication sign of the esper "x10" learning rate;
  3f. Brazilian Portuguese revision of every text (revisao_texto.py + textos/);
+ 3g. artwork censored in the US release, from the Japanese ROM (restaurar_jp.py);
  4. store the original UI font in unused space (the player finds tables by hash);
  5. fix the header checksum, then set the last 4 (unused) bytes so the file's
     CRC32 is the one of US 1.0, which is how the player recognises the ROM.
@@ -18,6 +19,7 @@ The two inputs are only read. Steps:
 import sys
 import zlib
 
+import restaurar_jp
 import revisao_texto
 
 US10_CRC = 0xA27F1C7A
@@ -91,9 +93,11 @@ def finish(rom):
     return False
 
 
-def adapt(pt, us):
+def adapt(pt, us, jp):
     if zlib.crc32(us) != US10_CRC:
         sys.exit("A ROM original precisa ser a Final Fantasy III (USA) 1.0.")
+    if zlib.crc32(jp) != restaurar_jp.JP10_CRC:
+        sys.exit("A ROM japonesa precisa ser a Final Fantasy VI (Japan) 1.0.")
     if len(pt) != SIZE or zlib.crc32(pt) != PTBR_CRC:
         sys.exit("Esta não é a ROM PT-BR analisada; nada foi gerado.")
     rom = bytearray(pt)
@@ -120,6 +124,7 @@ def adapt(pt, us):
     rom[new:new + 16] = us[old:old + 16]
     rom[TIMES_OPERAND] = TIMES_FREE
     revisao_texto.apply(rom)
+    restaurar_jp.apply(rom, us, jp)
     font = us[slice(*FONT_SRC)]
     if any(rom[FONT_DST:]):
         sys.exit("O espaço reservado no fim da ROM não está vazio.")
@@ -137,9 +142,9 @@ def adapt(pt, us):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 4:
+    if len(sys.argv) != 5:
         sys.exit(__doc__)
-    out = adapt(load(sys.argv[1]), load(sys.argv[2]))
-    with open(sys.argv[3], "xb") as f:   # never overwrite an existing file
+    out = adapt(load(sys.argv[1]), load(sys.argv[2]), load(sys.argv[3]))
+    with open(sys.argv[4], "xb") as f:   # never overwrite an existing file
         f.write(out)
-    print("OK:", sys.argv[3], len(out), "bytes, CRC32 %08X" % zlib.crc32(out))
+    print("OK:", sys.argv[4], len(out), "bytes, CRC32 %08X" % zlib.crc32(out))

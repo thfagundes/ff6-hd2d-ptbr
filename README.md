@@ -4,7 +4,7 @@ Patch IPS para a ROM americana de *Final Fantasy III* (SNES), feito para rodar n
 
 ## Sobre a tradução
 
-Este projeto é uma **adaptação para o português do Brasil (PT-BR) da tradução em português de Portugal (PT-PT) feita por Arashi / GTP**. Não é uma tradução nova: o crédito do trabalho original é de Arashi / GTP e segue na abertura do jogo. Sobre essa base, a adaptação passou os textos para o português do Brasil e tornou a ROM compatível com o FF6 HD-2D.
+Este projeto é uma **adaptação para o português do Brasil (PT-BR) da tradução em português de Portugal (PT-PT) feita por Arashi / GTP**. Não é uma tradução nova: o crédito do trabalho original é de Arashi / GTP. Sobre essa base, a adaptação passou os textos para o português do Brasil e tornou a ROM compatível com o FF6 HD-2D. A versão 1.3 também desfaz a censura da versão americana e usa os nomes americanos dos personagens.
 
 **Este repositório não contém a ROM nem o FF6 HD-2D.** Você precisa ter os dois.
 
@@ -13,7 +13,7 @@ Este projeto é uma **adaptação para o português do Brasil (PT-BR) da traduç
 1. Separe a ROM **Final Fantasy III (USA) 1.0, sem cabeçalho**: 3.145.728 bytes, SHA-1 `4f37e4274ac3b2ea1bedb08aa149d8fc5bb676e7`.
 2. Faça uma cópia dela.
 3. Aplique `FF6 HD-2D (PT-BR).ips` na cópia com o Floating IPS ou o Lunar IPS.
-4. Confira o resultado: 4.194.304 bytes, SHA-1 `4e40b2a33f799b9385a74c74e5118a7c69ccd020`.
+4. Confira o resultado: 4.194.304 bytes, SHA-1 `b5603254680569aa1d0a1d8cc56d104d5d45b5cc`.
 5. Abra a ROM gerada no FF6 HD-2D.
 
 O CRC32 continua igual ao da ROM original (`A27F1C7A`) de propósito: é por ele que o programa reconhece o jogo. O passo a passo completo está no arquivo `.nfo`.
@@ -26,21 +26,25 @@ O CRC32 continua igual ao da ROM original (`A27F1C7A`) de propósito: é por ele
 - Correção de dados de mapas, de eventos e do mapa-múndi alterados por engano.
 - Correção de defeitos visuais em lojas, na tela de gravação e nos espers.
 - Diálogos, menus, itens, magias, golpes e falas de batalha em português do Brasil, com as letras acentuadas que faltavam.
+- Primeiro diálogo igual ao do jogo original, sem a tela de crédito que a tradução acrescentava. O crédito está neste README e no `.nfo`.
+- Nomes dos personagens iguais aos da versão americana: Terra, Locke, Sabin, Strago, Kefka, Gestahl, Banon, Maduin e Vicks.
+- Censura da versão americana desfeita com os gráficos da japonesa: seis desenhos de inimigos e espers, três fundos da batalha final e as placas "PUB" dos bares (menos em Nikeah, onde o HD-2D só reconhece a placa americana). O logotipo não muda.
 
 ## O que foi testado
 
-Por amostragem, no Windows 11 com o FF6 HD-2D 1.0.0a: mapas, diálogos, batalhas, lojas, menus, saves e trechos da ópera, do colapso do mundo e do final. Não foi feita uma partida completa, e o som não foi testado.
+Por amostragem, no Windows 11 com o FF6 HD-2D 1.0.0a: mapas, diálogos, batalhas, lojas, menus, saves, som e trechos da ópera, do colapso do mundo e do final. Não foi feita uma partida completa.
 
 ## Gerar a ROM pelo código
 
-Requer Python 3, a ROM americana 1.0 e a ROM com a tradução original de 4 MB (CRC32 `FA8235E3`):
+Requer Python 3, a ROM americana 1.0, a ROM japonesa *Final Fantasy VI* 1.0 (CRC32 `45EF5AC8`) e a ROM com a tradução original de 4 MB (CRC32 `FA8235E3`):
 
 ```
-python adaptar_rom.py "traduzida.smc" "original.sfc" "saida.sfc"
+python adaptar_rom.py "traduzida.smc" "original.sfc" "japonesa.sfc" "saida.sfc"
 ```
 
 - `adaptar_rom.py`: compatibilidade com o FF6 HD-2D e correções de dados.
 - `revisao_texto.py`: grava as fontes e os textos revisados.
+- `restaurar_jp.py`: traz da ROM japonesa os gráficos censurados na americana.
 - `textos/`: os textos, em arquivos editáveis.
 
 ## Créditos

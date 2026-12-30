@@ -230,7 +230,10 @@ def write_battle(rom):
             p = q = bank + int.from_bytes(rom[ptr + 2 * i:ptr + 2 * i + 2], "little")
             while rom[q]:
                 q += 2 if rom[q] == 2 else 1
-            strings.append(new.get(i, bytes(rom[p:q])) + b"\0")
+            kept = bytes(rom[p:q])             # lines the revision left alone
+            for was, now in (("Cefca", "Kefka"), ("Banan", "Banon")):
+                kept = kept.replace(small_bytes(was), small_bytes(now))
+            strings.append(new.get(i, kept) + b"\0")
         rom[start:end] = b"\xFF" * (end - start)
         where, pos = {}, start
         for i, s in enumerate(strings):
@@ -312,11 +315,30 @@ def write_messages(rom, old, new):
             rom[k:k + 2] = (v + grow).to_bytes(2, "little")
 
 
+# Characters use the names of the US release.
+NAME_TABLE = 0x478C0       # 64 x 6 letters; dialogue and menus read from here
+US_NAMES = {0: "Terra", 1: "Locke", 5: "Sabin", 7: "Strago", 14: "Banon", 30: "Maduin", 33: "Vicks",
+            **{i: "Kefka" for i in range(41, 48)}}
+
+
+def write_names(rom):
+    code = lambda t, n: bytes(SMALL_BACK[c] for c in t).ljust(n, b"\xFF")
+    for i, name in US_NAMES.items():
+        rom[NAME_TABLE + i * 6:NAME_TABLE + i * 6 + 6] = code(name, 6)
+    for start, end, old, new, count in ((0xFC050, 0xFD0D0, "Cefca", "Kefka", 3),      # enemies
+                                        (0x11F000, 0x11F7A0, "Banan", "Banon", 1),    # battle message
+                                        (0x26F6E1, 0x26F7B9, "Madin", "Maduin", 1)):  # esper
+        n, o = len(new), code(old, len(new))
+        assert rom.count(o, start, end) == count, (old, rom.count(o, start, end))
+        rom[start:end] = rom[start:end].replace(o, code(new, n))
+
+
 def apply(rom):
     draw_fonts(rom)
     info = write_dialogue(rom)
     write_battle(rom)
     write_messages(rom, "No_weakness", "Sem_ponto_fraco")
     info["pendências"] = write_tables(rom)
+    write_names(rom)
     assert not info["pendências"], info["pendências"]
     return info

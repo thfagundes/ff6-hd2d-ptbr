@@ -6,7 +6,7 @@
 ==============================================================================
 
   Arquivo ........: FF6 HD-2D (PT-BR).ips
-  Versão .........: 1.1
+  Versão .........: 1.3
   Data ...........: 30/12/2026
   Jogo ...........: Final Fantasy III (USA) 1.0 - Super Nintendo
   Feito para .....: FF6 HD-2D 1.0.0a, de saieno / Saieno Studios
@@ -26,14 +26,15 @@
 
   Este projeto é uma adaptação para o português do Brasil (PT-BR) da tradução
   em português de Portugal (PT-PT) feita por Arashi / GTP. Não é uma tradução
-  nova: o crédito do trabalho original é de Arashi / GTP e segue na abertura do
-  jogo.
+  nova: o crédito do trabalho original é de Arashi / GTP.
 
-  Sobre essa base, a adaptação fez duas coisas:
+  Sobre essa base, a adaptação fez quatro coisas:
 
     - Passou os textos do português de Portugal para o do Brasil.
     - Tornou a ROM compatível com o FF6 HD-2D. A tradução original muda dados
       que o programa usa para identificar o jogo, e ele recusa a ROM.
+    - Desfez a censura da versão americana, com os gráficos da japonesa.
+    - Pôs nos personagens os nomes da versão americana.
 
   O pacote NÃO contém a ROM nem o FF6 HD-2D. Você precisa ter os dois.
 
@@ -126,8 +127,8 @@
 
     Tamanho ..: 4.194.304 bytes
     CRC32 ....: A27F1C7A
-    MD5 ......: 5455b8a7850565f3a8e30c0db97c82f2
-    SHA-1 ....: 4e40b2a33f799b9385a74c74e5118a7c69ccd020
+    MD5 ......: 5845d8bbd87e5325dde9b965468b18de
+    SHA-1 ....: b5603254680569aa1d0a1d8cc56d104d5d45b5cc
 
   ATENÇÃO: o CRC32 é igual ao da ROM original, e isso é proposital. O FF6
   HD-2D usa esse código para reconhecer o jogo. Para saber se o patch foi
@@ -189,6 +190,7 @@
     - Moldura pontilhada por cima dos textos das lojas.
     - Texto solto ("te") na confirmação do save.
     - Sinal de "x" trocado por uma letra nos detalhes dos espers.
+    - 18 falas em que a última palavra caía sozinha em outra página.
 
   Revisão para o português do Brasil:
     - Diálogos, nomes de lugares, falas de batalha, menus, itens, magias,
@@ -199,8 +201,28 @@
       e os espers Catoblep, Valigarm, Alexandr e Unicórn. (abreviados pelo
       limite de letras do jogo).
 
+  A tela com o crédito e o site da tradução, que não existe no jogo original,
+  saiu do primeiro diálogo. O crédito está neste arquivo.
+
+  Nomes da versão americana:
+    - Terra, Locke, Sabin, Strago, Kefka, Gestahl, Banon, Maduin e Vicks.
+      Os outros personagens jogáveis já tinham o mesmo nome.
+    - Nas falas, "Terra" com sentido de planeta virou "mundo", para não se
+      confundir com a personagem.
+
+  Censura americana desfeita, com os gráficos da versão japonesa:
+    - Seis desenhos de inimigos e espers: Misty (fumaça do cachimbo, também
+      nas variações de cor), a amazona montada, a mulher do quadro, a deusa
+      da batalha final, Siren e Lakshmi.
+    - Três fundos da batalha final.
+    - Placas dos bares: "PUB" no lugar de "CAFE", menos em Nikeah, onde o
+      HD-2D só mostra a placa se o desenho for o americano.
+    - Falas: "bar" no lugar de "café" e o livro picante achado pelo Cyan.
+    A magia Sacro e o esper Jihad já estavam sem censura na tradução.
+    O logotipo continua sendo o da versão americana.
+
   Mantidos de propósito: o "vós" do Cyan e do Rei de Doma, o "tu" da ópera e
-  os nomes dos personagens escolhidos pela tradução original.
+  o nome dos moogles e de personagens secundários.
 
 
 ------------------------------------------------------------------------------
@@ -214,9 +236,14 @@
     - 15 batalhas sorteadas, com inimigos enfraquecidos para o teste.
     - Lojas, menus, gravação e carregamento de save.
     - Trechos da ópera, do colapso do mundo e do final.
+    - Som, funcionando normalmente.
 
   Depois da revisão dos textos, foram repetidos por amostragem: diálogos,
   loja, menus de itens e magias e batalhas.
+
+  Na versão 1.3, foram vistos no HD-2D os seis desenhos e os três fundos
+  restaurados, as placas das cidades, a abertura e falas com os nomes
+  novos. Siren e Lakshmi foram vistas no lugar de inimigos, não invocadas.
 
   Nenhum travamento foi encontrado nesses testes.
 
@@ -224,7 +251,7 @@
 
     - Uma partida completa, do começo ao fim.
     - Todos os textos revisados, um a um, na tela.
-    - Som e sincronia da música.
+    - Sincronia da música na cena completa da ópera.
     - Linux, emuladores comuns e console.
     - Outras versões do FF6 HD-2D.
 
@@ -259,7 +286,7 @@
  12. CRÉDITOS
 ------------------------------------------------------------------------------
 
-  Tradução em PT-PT ...: Arashi / GTP (crédito mantido na abertura do jogo)
+  Tradução em PT-PT ...: Arashi / GTP
   Adaptação ao PT-BR e
   ao HD-2D ............: thfagundes (x.com/thfagundes)
   FF6 HD-2D ...........: saieno / Saieno Studios
@@ -288,10 +315,10 @@
 ------------------------------------------------------------------------------
 
     Arquivo ..: FF6 HD-2D (PT-BR).ips
-    Tamanho ..: 237.791 bytes
-    CRC32 ....: 93B52E16
-    MD5 ......: 42de01b97edef7c90cd52d366e3a7102
-    SHA-1 ....: f5024191f003567627df32dbe2675e7c3aa385e7
+    Tamanho ..: 256.762 bytes
+    CRC32 ....: 12E9837C
+    MD5 ......: d1d8a7a6eb184ca868c7b9318fb49091
+    SHA-1 ....: e3deeb09975b0dc59debdbf48f16856bb1e47014
 
 ==============================================================================
                                  Bom jogo!
