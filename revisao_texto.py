@@ -321,6 +321,21 @@ US_NAMES = {0: "Terra", 1: "Locke", 5: "Sabin", 7: "Strago", 14: "Banon", 30: "M
             **{i: "Kefka" for i in range(41, 48)}}
 
 
+# Battle magic window: "Needed" is drawn from a private set of letters, "N", "e",
+# "d". "MP" is in that set twice, so the second copy makes room for "Custo", the
+# word of the main menu. The blanks after it are the padding of the numbers.
+MP_LETTERS, MP_UNIT, MP_WORD = 0x13FD5, 0x14A42, 0x14A45
+
+
+def write_mp_window(rom):
+    def swap(at, old, new):
+        assert rom[at:at + len(new) // 2] == bytes.fromhex(old)
+        rom[at:at + len(new) // 2] = bytes.fromhex(new)
+    swap(MP_LETTERS, "8c878fc08d9e9d8c8fffff", "8c878fc082aeacada8ffff")   # M H P / C u s t o
+    swap(MP_UNIT, "191a", "1214")
+    swap(MP_WORD, "ff161717181718", "ff161718191a1c")
+
+
 def write_names(rom):
     code = lambda t, n: bytes(SMALL_BACK[c] for c in t).ljust(n, b"\xFF")
     for i, name in US_NAMES.items():
@@ -339,6 +354,7 @@ def apply(rom):
     write_battle(rom)
     write_messages(rom, "No_weakness", "Sem_ponto_fraco")
     info["pendências"] = write_tables(rom)
+    write_mp_window(rom)
     write_names(rom)
     assert not info["pendências"], info["pendências"]
     return info

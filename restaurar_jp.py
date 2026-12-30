@@ -5,6 +5,9 @@ MONSTER_PROP, MONSTER_GFX = 0x127000, 0x297000      # 5 bytes per monster
 SMALL_STENCIL, LARGE_STENCIL = 0x12A824, 0x12AC24
 # Smoking woman, tapir rider, painting, goddess, Siren and Lakshmi.
 MONSTERS = (9, 171, 286, 296, 387, 409)
+# The US summon animation takes Lakshmi's feet from the first row of the drawing;
+# the Japanese ROM keeps these two tiles at the end.
+LAKSHMI, FEET_TO, FEET = 409, 2 * 32, 2 * 32
 MONSTER_FREE, MONSTER_FREE_END = 0x2CE188, 0x2CE900  # unused, after the last monster
 
 # Pub signs: (US offset, JP offset, bytes). Only the lettered tiles differ.
@@ -99,6 +102,11 @@ def apply(rom, us, jp):
         p, g, size, s, n = monster(us, i)
         pj, gj, size_j, sj, _ = monster(jp, i)
         assert us[p + 2:p + 5] == jp[pj + 2:pj + 5] and rom[g:g + size] == us[g:g + size]
+        if i == LAKSHMI:
+            art = jp[gj:gj + size_j]
+            assert size_j == size
+            rom[g:g + size] = art[:FEET_TO] + art[-FEET:] + art[FEET_TO:-FEET]
+            continue
         rom[s:s + n] = jp[sj:sj + n]
         if size_j <= size:
             rom[g:g + size_j] = jp[gj:gj + size_j]

@@ -13,7 +13,7 @@ Este projeto é uma **adaptação para o português do Brasil (PT-BR) da traduç
 1. Separe a ROM **Final Fantasy III (USA) 1.0, sem cabeçalho**: 3.145.728 bytes, SHA-1 `4f37e4274ac3b2ea1bedb08aa149d8fc5bb676e7`.
 2. Faça uma cópia dela.
 3. Aplique `FF6 HD-2D (PT-BR).ips` na cópia com o Floating IPS ou o Lunar IPS.
-4. Confira o resultado: 4.194.304 bytes, SHA-1 `b5603254680569aa1d0a1d8cc56d104d5d45b5cc`.
+4. Confira o resultado: 4.194.304 bytes, SHA-1 `1602bd9891fc382a4d23eef6c05af989d9d40ff6`.
 5. Abra a ROM gerada no FF6 HD-2D.
 
 O CRC32 continua igual ao da ROM original (`A27F1C7A`) de propósito: é por ele que o programa reconhece o jogo. O passo a passo completo está no arquivo `.nfo`.
