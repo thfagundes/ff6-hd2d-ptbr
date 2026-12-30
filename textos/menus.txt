@@ -16,6 +16,10 @@ Benvindo!_Que_quer?=>Olá!_O_que_deseja?
 Comprar_quê?=>O_que_leva?
 Vender_quê?=>O_que_vende?
 Um_chega!=>Só_um!
+Determine_order=>Definir_a_ordem
+Colosseum=>Coliseu
+Select_an_Item=>Escolha_o_item
+End=>Fim
 [monstros]
 Protector=>Protetor
 Megalómano=>Megalômano
@@ -35,6 +39,10 @@ Rapariga=>Garota
 Grua=>Guindaste
 Juíz=>Juiz
 JuízUltima=>JuizUltima
+Basilísco=>Basilisco
+Cancer=>Câncer
+Anémona=>Anêmona
+Invisivel=>Invisível
 [golpes]
 Vénus=>Vênus
 Critíco=>Crítico
@@ -57,6 +65,7 @@ Ancora=>Âncora
 Murro=>Soco
 [raros]
 LP de opera=>LP de ópera
+Manicura=>Manicure
 [raros desc]
 meter numa caixa=>pôr em um baú
 [espers desc]
@@ -91,6 +100,7 @@ A. da Furia=>A. da Fúria
 Agua Benta=>Água Benta
 Injecção=>Injeção
 Saco-Cama=>Saco Dormir
+Moto-Serra=>Motosserra
 [magias desc]
 dum inimigo=>do inimigo
 fisíca=>física
@@ -145,3 +155,9 @@ Activa=>Ativa
 Agua=>Água
 multiplo=>múltiplo
 Mete_o_Nv=>Baixa_Nv
+quando_vences=>quando_vence
+Alberga=>Abriga
+magoam=>ferem
+quatro“vezes=>quatro_vezes
+[comandos]
+Saltar=>Pular

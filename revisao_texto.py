@@ -249,6 +249,7 @@ def write_battle(rom):
 FIXED = {"status": None, "monstros": (0x0FC050, 10, 384, 0), "golpes": (0x0FD0D0, 10, 384, 0),
          "raros": (0x0EFBA0, 13, 20, 0), "itens": (0x12B300, 13, 256, 1),
          "espers": (0x26F6E1, 8, 27, 0),
+         "comandos": (0x18CEA0, 7, 32, 0),
          "ataques": (0x26F7B9, 10, 175, 0), "ataques esper": (0x26FE8F, 10, 27, 0), "dancas": (0x26FF9D, 12, 8, 0)}
 REGION = {"status": (0x02ADE1, 0x02AF0C), "menus": (0x033700, 0x03C404), "raros desc": (0x0EFCB0, 0x0EFDA0),
           "espers desc": (0x0F3940, 0x0F3BAD), "magias desc": (0x18C9A0, 0x18CE50),

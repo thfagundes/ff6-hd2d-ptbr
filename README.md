@@ -4,7 +4,7 @@ Patch IPS para a ROM americana de *Final Fantasy III* (SNES), feito para rodar n
 
 ## Sobre a tradução
 
-Este projeto é uma **adaptação para o português do Brasil (PT-BR) da tradução em português de Portugal (PT-PT) feita por Arashi / GTP**. Não é uma tradução nova: o crédito do trabalho original é de Arashi / GTP. Sobre essa base, a adaptação passou os textos para o português do Brasil e tornou a ROM compatível com o FF6 HD-2D. A versão 1.3 também desfaz a censura da versão americana e usa os nomes americanos dos personagens.
+Este projeto é uma **adaptação para o português do Brasil (PT-BR) da tradução em português de Portugal (PT-PT) feita por Arashi / GTP**. Não é uma tradução nova: o crédito do trabalho original é de Arashi / GTP. Sobre essa base, a adaptação passou os textos para o português do Brasil e tornou a ROM compatível com o FF6 HD-2D. Ela também desfaz a censura da versão americana e usa os nomes americanos dos personagens.
 
 **Este repositório não contém a ROM nem o FF6 HD-2D.** Você precisa ter os dois.
 
@@ -13,7 +13,7 @@ Este projeto é uma **adaptação para o português do Brasil (PT-BR) da traduç
 1. Separe a ROM **Final Fantasy III (USA) 1.0, sem cabeçalho**: 3.145.728 bytes, SHA-1 `4f37e4274ac3b2ea1bedb08aa149d8fc5bb676e7`.
 2. Faça uma cópia dela.
 3. Aplique `FF6 HD-2D (PT-BR).ips` na cópia com o Floating IPS ou o Lunar IPS.
-4. Confira o resultado: 4.194.304 bytes, SHA-1 `1602bd9891fc382a4d23eef6c05af989d9d40ff6`.
+4. Confira o resultado: 4.194.304 bytes, SHA-1 `3ac211f5fbfba364b7a14f5b3568c10bfefc0833`.
 5. Abra a ROM gerada no FF6 HD-2D.
 
 O CRC32 continua igual ao da ROM original (`A27F1C7A`) de propósito: é por ele que o programa reconhece o jogo. O passo a passo completo está no arquivo `.nfo`.

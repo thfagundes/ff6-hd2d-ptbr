@@ -6,7 +6,7 @@
 ==============================================================================
 
   Arquivo ........: FF6 HD-2D (PT-BR).ips
-  Versão .........: 1.3.1
+  Versão .........: 1.0
   Data ...........: 30/12/2026
   Jogo ...........: Final Fantasy III (USA) 1.0 - Super Nintendo
   Feito para .....: FF6 HD-2D 1.0.0a, de saieno / Saieno Studios
@@ -127,8 +127,8 @@
 
     Tamanho ..: 4.194.304 bytes
     CRC32 ....: A27F1C7A
-    MD5 ......: fd4e0f0ec9edc48b4dbde352862e2262
-    SHA-1 ....: 1602bd9891fc382a4d23eef6c05af989d9d40ff6
+    MD5 ......: a36452e30bc5312c83340c0be14dd1c1
+    SHA-1 ....: 3ac211f5fbfba364b7a14f5b3568c10bfefc0833
 
   ATENÇÃO: o CRC32 é igual ao da ROM original, e isso é proposital. O FF6
   HD-2D usa esse código para reconhecer o jogo. Para saber se o patch foi
@@ -241,9 +241,9 @@
   Depois da revisão dos textos, foram repetidos por amostragem: diálogos,
   loja, menus de itens e magias e batalhas.
 
-  Na versão 1.3, foram vistos no HD-2D os seis desenhos e os três fundos
-  restaurados, as placas das cidades, a abertura e falas com os nomes
-  novos. Na 1.3.1, Siren e Lakshmi foram invocadas em batalha.
+  Também foram vistos no HD-2D os seis desenhos e os três fundos restaurados,
+  as placas das cidades, a abertura, falas com os nomes novos, as magias
+  iniciais da Terra e as invocações de Siren e Lakshmi em batalha.
 
   Nenhum travamento foi encontrado nesses testes.
 
@@ -315,10 +315,10 @@
 ------------------------------------------------------------------------------
 
     Arquivo ..: FF6 HD-2D (PT-BR).ips
-    Tamanho ..: 258.483 bytes
-    CRC32 ....: 66657093
-    MD5 ......: e6a60795703e9bed8c57447a1e8ec631
-    SHA-1 ....: da031894281318336b93e6453deabb5bee226871
+    Tamanho ..: 258.264 bytes
+    CRC32 ....: 82F2C943
+    MD5 ......: 0f7d3d473b1e34f4a9026b0777c987dc
+    SHA-1 ....: 30e0e71381f1c103647b093854b0e436627fb02c
 
 ==============================================================================
                                  Bom jogo!

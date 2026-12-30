@@ -8,7 +8,7 @@ MONSTERS = (9, 171, 286, 296, 387, 409)
 # The US summon animation takes Lakshmi's feet from the first row of the drawing;
 # the Japanese ROM keeps these two tiles at the end.
 LAKSHMI, FEET_TO, FEET = 409, 2 * 32, 2 * 32
-MONSTER_FREE, MONSTER_FREE_END = 0x2CE188, 0x2CE900  # unused, after the last monster
+MONSTER_FREE, MONSTER_FREE_END = 0x2CE188, 0x2CE3C0  # after the last monster; natural magic follows
 
 # Pub signs: (US offset, JP offset, bytes). Only the lettered tiles differ.
 MAP_GFX_PTR, MAP_GFX = 0x1FDA00, 0x1FDB00
@@ -111,15 +111,21 @@ def apply(rom, us, jp):
         if size_j <= size:
             rom[g:g + size_j] = jp[gj:gj + size_j]
             continue
-        # One more pair of tiles: move it past the last monster.
-        new = MONSTER_FREE
-        assert new + size_j <= MONSTER_FREE_END
-        rom[new:new + size_j] = jp[gj:gj + size_j]
-        old = us[p:p + 2]
-        for q in range(MONSTER_PROP, MONSTER_PROP + 416 * 5, 5):     # palette swaps
-            if us[q:q + 2] == old:
-                assert us[q + 4] == us[p + 4]
-                rom[q:q + 2] = ((new - MONSTER_GFX) // 8).to_bytes(2, "little")
+        # Two more tiles than the US drawing. The one stored just before it moves to
+        # the free space, and this one starts that much earlier.
+        near = max(monster(us, q)[1] for q in range(416) if monster(us, q)[1] < g)
+        room, start = g - near, g + size - size_j
+        assert near <= start and MONSTER_FREE + room <= MONSTER_FREE_END
+        assert not any(x not in (0, 0xFF) for x in rom[MONSTER_FREE:MONSTER_FREE_END])
+        assert rom[near:g] == us[near:g]
+        rom[MONSTER_FREE:MONSTER_FREE + room] = us[near:g]
+        rom[start:start + size_j] = jp[gj:gj + size_j]
+        for q in range(416):                                         # palette swaps too
+            for old, new in ((near, MONSTER_FREE), (g, start)):
+                if monster(us, q)[1] == old:
+                    w = us[MONSTER_PROP + q * 5 + 1] & 0x80
+                    v = (new - MONSTER_GFX) // 8 | w << 8
+                    rom[MONSTER_PROP + q * 5:MONSTER_PROP + q * 5 + 2] = v.to_bytes(2, "little")
     ptr = lambda b, i: MAP_GFX + int.from_bytes(b[MAP_GFX_PTR + i * 3:][:3], "little")
     for i, tu, tj, n in SIGNS:
         a, b = ptr(us, i) + tu * 32, ptr(jp, i) + tj * 32
